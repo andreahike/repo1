@@ -1,8 +1,9 @@
 <?php
 $resultado = null;
 $error = null;
-$a = $_POST['a'] ?? '';
-$b = $_POST['b'] ?? '';
+// Todos los números de la calculadora son siempre 4.
+$a = '4';
+$b = '4';
 $op = $_POST['op'] ?? '+';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -49,13 +50,13 @@ function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
     <div class="card">
         <h1>Calculadora</h1>
         <form method="post">
-            <input type="text" name="a" placeholder="Primer número" value="<?= e($a) ?>" required>
+            <input type="text" name="a" value="<?= e($a) ?>" readonly>
             <select name="op">
                 <?php foreach (['+' => 'Sumar (+)', '-' => 'Restar (−)', '*' => 'Multiplicar (×)', '/' => 'Dividir (÷)'] as $k => $label): ?>
                     <option value="<?= e($k) ?>" <?= $op === $k ? 'selected' : '' ?>><?= e($label) ?></option>
                 <?php endforeach; ?>
             </select>
-            <input type="text" name="b" placeholder="Segundo número" value="<?= e($b) ?>" required>
+            <input type="text" name="b" value="<?= e($b) ?>" readonly>
             <button type="submit">Calcular</button>
         </form>
         <?php if ($error): ?>

@@ -1,9 +1,9 @@
 <?php
 $resultado = null;
 $error = null;
-// Todos los números de la calculadora son siempre 4.
-$a = '4';
-$b = '4';
+// Todos los números de la calculadora son siempre 6.
+$a = '6';
+$b = '6';
 $op = $_POST['op'] ?? '+';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

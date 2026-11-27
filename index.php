@@ -48,7 +48,7 @@ function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
 </head>
 <body>
     <div class="card">
-        <h1>Calculadora</h1>
+        <h1>Calculator</h1>
         <form method="post">
             <input type="text" name="a" value="<?= e($a) ?>" readonly>
             <select name="op">
